@@ -1,0 +1,21 @@
+# Core vision, data mining & auto-labeling
+numpy>=1.26,<3
+opencv-python>=4.9
+pillow>=10.0
+requests>=2.31
+pycocotools>=2.0.7
+
+# PyTorch + RF-DETR + YOLO11 (install CUDA 12.6 wheel on Windows NVIDIA GPUs):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+torch>=2.4
+torchvision>=0.19
+rfdetr>=1.10
+ultralytics>=8.3
+onnx>=1.16
+
+# Optional: Python live overlay fallback
+dxcam>=0.0.5
+mss>=9.0
+
+# Optional: TensorRT 10 runtime DLLs (used by rust_overlay/run_rust_overlay.ps1 on RTX GPUs):
+#   pip install --extra-index-url https://pypi.nvidia.com "tensorrt-cu12-libs>=10.7,<10.12"

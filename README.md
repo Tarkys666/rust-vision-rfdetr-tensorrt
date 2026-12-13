@@ -95,6 +95,14 @@ Exported ONNX Models (auto-detected input size)
 
 ### 1. Build Your Own Dataset & Train RF-DETR
 ```powershell
+# 0. Install Python dependencies (use CUDA 12.6 PyTorch on NVIDIA GPUs)
+python -m venv test\.venv
+test\.venv\Scripts\activate
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+pip install -r requirements.txt
+# Optional: TensorRT 10 DLLs for 140 FPS Rust inference
+pip install --extra-index-url https://pypi.nvidia.com "tensorrt-cu12-libs>=10.7,<10.12"
+
 # 1. Configure your OpenRouter API key
 copy test\.env.example test\.env
 
