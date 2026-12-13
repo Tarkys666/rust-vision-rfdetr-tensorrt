@@ -1,0 +1,49 @@
+# Secrets & local environment
+.env
+**/.env
+*.key
+*.pem
+
+# Python virtual environments & caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Rust build artifacts & downloaded native DLLs
+rust_overlay/target/
+**/trt_cache/
+
+# Large model weights, archives, and media (distribute via GitHub Releases / Hugging Face)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+*.zip
+*.mkv
+*.mp4
+*.avi
+*.bin
+
+# Raw local datasets, manifests, unmasked previews, and training run outputs
+runs/
+test/runs/
+test/dataset/
+test/dataset_25class/
+test/dataset_25class_coco/
+test/mined_preview/
+test/images/
+test/outputs/
+test/frames_manifest.json
+test/bench_outputs/
+test/samples/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
