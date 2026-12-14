@@ -4,6 +4,7 @@
 [![TensorRT](https://img.shields.io/badge/TensorRT%2010-FP16%20225%20FPS-76B900?logo=nvidia)](rust_overlay/src/detector.rs)
 [![RF-DETR](https://img.shields.io/badge/Model-RF--DETR--Small%20(512px%20%2F%20896px)-58a6ff)](test/train_rfdetr_small_colab.ipynb)
 [![Cost](https://img.shields.io/badge/Total%20Training%20%2B%20Labeling%20Cost-%3C%242.00-00e5a0)](#auto-labeling-pipeline--cost-breakdown)
+[![Release](https://img.shields.io/github/v/release/Tarkys666/rust-vision-rfdetr-tensorrt?label=ONNX%20Models&color=a371f7)](https://github.com/Tarkys666/rust-vision-rfdetr-tensorrt/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An open-source, end-to-end **real-time computer vision & game-AI perception pipeline** written in **Rust** and **Python**, demonstrating how to go from **raw gameplay videos → zero-manual-label dataset → 140 FPS TensorRT FP16 detector** on a consumer **NVIDIA RTX 4060 (8 GB)** for under **$2 total**.
@@ -87,11 +88,14 @@ Exported ONNX Models (auto-detected input size)
 | **Total (Raw Videos → 140 FPS Detector)** | Zero manual bounding-box drawing | **< $2.00** |
 
 > **VLM Licensing & Open-Source Note:**  
-> To respect proprietary API Terms of Service and game asset copyrights, raw gameplay datasets and API-distilled weights are **not** bundled in this repository. Use the provided scripts on your own gameplay recordings — if you plan to redistribute a synthetic dataset or trained weights commercially/publicly, point `test/batch_label.py` at an **Apache 2.0 open-weight, distillation-permitted VLM** (such as OpenRouter's `distillable` `Qwen-VL` models).
+> Pre-exported ONNX weights (`rfdetr-small-512.onnx`, `rfdetr-small-896.onnx`) and `classes.txt` are available under [**Releases `v1.0.0`**](https://github.com/Tarkys666/rust-vision-rfdetr-tensorrt/releases/tag/v1.0.0) for non-commercial computer vision research and benchmarking. Raw gameplay image datasets are **not** bundled in this repository. If you plan to train and redistribute a commercial/permissive open-source model on your own recordings, configure `test/batch_label.py` with an **Apache 2.0 open-weight, distillation-permitted VLM** (such as `Qwen-VL`).
 
 ---
 
 ## Quickstart
+
+### 0. Download Pre-Exported ONNX Models (Fastest Way to Test)
+Download **`rfdetr-small-512.onnx`** (140 FPS), **`rfdetr-small-896.onnx`** (high-detail), and **`classes.txt`** from [**GitHub Releases (`v1.0.0`)**](https://github.com/Tarkys666/rust-vision-rfdetr-tensorrt/releases/tag/v1.0.0), then jump straight to [Step 2](#2-build--run-the-native-rust-tensorrt-visualizer-windows--nvidia-gpu).
 
 ### 1. Build Your Own Dataset & Train RF-DETR
 ```powershell
